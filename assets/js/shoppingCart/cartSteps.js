@@ -160,32 +160,37 @@ buttonNextStageSummary.addEventListener('click', () => {
     toggleMenu();
     
     // === ENVIAR PEDIDO FORMATADO PARA WHATSAPP ===
-const phoneNumber = "5511951048327"; // número do WhatsApp destino (com DDI e DDD)
-let mensagem = "*Novo Pedido - Bão de Mais Moço* 🍔%0A";
+const phoneNumber = "5511983618045"; // número do WhatsApp destino (com DDI e DDD)
+
+let mensagem = `*Novo Pedido - Bão de Mais Moço* 🍔\n`;
 
 const nomeCliente = prompt("Informe seu nome:");
 const endereco = `${addressInput.value}, ${numberinput.value}, ${neighborhoodInput.value}, ${cityInput.value} - ${ufInput.value}`;
 const complemento = complementInput.value ? ` (${complementInput.value})` : "";
 
-mensagem += `%0A👤 *Cliente:* ${nomeCliente}`;
-mensagem += `%0A🏠 *Endereço:* ${endereco}${complemento}`;
-mensagem += `%0ACEP: ${zipCodeInput.value}%0A`;
-mensagem += `%0A🛍️ *Itens do pedido:*%0A`;
+mensagem += `\n👤 *Cliente:* ${nomeCliente}`;
+mensagem += `\n🏠 *Endereço:* ${endereco}${complemento}`;
+mensagem += `\n📮 *CEP:* ${zipCodeInput.value}\n`;
+mensagem += `\n🛍️ *Itens do pedido:*\n`;
 
 document.querySelectorAll('.my-cart__item').forEach(item => {
     const nomeItem = item.querySelector('.my-cart__food-title')?.textContent || "Item";
     const quantidade = item.querySelector('.my-cart__food-count')?.textContent || "1";
     const preco = item.querySelector('.my-cart__texts span')?.textContent || "R$ 0,00";
-    mensagem += `- ${nomeItem} x${quantidade} (${preco})%0A`;
+    mensagem += `- ${nomeItem} x${quantidade} (${preco})\n`;
 });
 
 const total = document.querySelector('.footer__total span span')?.textContent || "0";
-mensagem += `%0A💰 *Total:* R$ ${total}`;
-mensagem += `%0A______________________%0A`;
-mensagem += `%0APor favor, confirme a forma de pagamento (Pix / Dinheiro / Cartão).`;
+mensagem += `\n💰 *Total:* R$ ${total}`;
+mensagem += `\n──────────────────────────\n`;
+mensagem += `💳 Por favor, confirme a forma de pagamento (Pix / Dinheiro / Cartão).`;
 
-const linkWhatsApp = `https://wa.me/${phoneNumber}?text=${mensagem}`;
+// Codifica corretamente toda a mensagem
+const mensagemCodificada = encodeURIComponent(mensagem);
+
+const linkWhatsApp = `https://wa.me/${phoneNumber}?text=${mensagemCodificada}`;
 window.open(linkWhatsApp, "_blank");
+
 
     // ?    returns the cart to default when I complete the purchase
 
