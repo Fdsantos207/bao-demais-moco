@@ -159,7 +159,7 @@ buttonNextStageSummary.addEventListener('click', () => {
     toastifyElement('Pedido enviado com sucesso!', '#2ecc71');
     toggleMenu();
     
-    // === ENVIAR PEDIDO FORMATADO PARA WHATSAPP ===
+// === ENVIAR PEDIDO FORMATADO PARA WHATSAPP ===
 const phoneNumber = "5511983618045"; // número do WhatsApp destino (com DDI e DDD)
 
 let mensagem = `*Novo Pedido - Bão de Mais Moço* 🍔\n`;
@@ -177,7 +177,7 @@ document.querySelectorAll('.my-cart__item').forEach(item => {
     const nomeItem = item.querySelector('.my-cart__food-title')?.textContent || "Item";
     const quantidade = item.querySelector('.my-cart__food-count')?.textContent || "1";
     const preco = item.querySelector('.my-cart__texts span')?.textContent || "R$ 0,00";
-    mensagem += `- ${nomeItem} x${quantidade} (${preco})\n`;
+    mensagem += `• ${nomeItem} x${quantidade} (${preco})\n`;
 });
 
 const total = document.querySelector('.footer__total span span')?.textContent || "0";
@@ -185,11 +185,11 @@ mensagem += `\n💰 *Total:* R$ ${total}`;
 mensagem += `\n──────────────────────────\n`;
 mensagem += `💳 Por favor, confirme a forma de pagamento (Pix / Dinheiro / Cartão).`;
 
-// Codifica corretamente toda a mensagem
-const mensagemCodificada = encodeURIComponent(mensagem);
-
+// 🔧 AQUI ESTÁ O SEGREDO:
+const mensagemCodificada = encodeURIComponent(mensagem); // apenas uma codificação
 const linkWhatsApp = `https://wa.me/${phoneNumber}?text=${mensagemCodificada}`;
 window.open(linkWhatsApp, "_blank");
+
 
 
     // ?    returns the cart to default when I complete the purchase
